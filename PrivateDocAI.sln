@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrivateDocAI.Infrastructure
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrivateDocAI.Api", "src\PrivateDocAI.Api\PrivateDocAI.Api.csproj", "{C05F57DC-4097-41B1-A476-D9831DF66817}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{07C2787E-EAC7-C090-1BA3-A61EC2A24D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PrivateDocAI.OllamaSpike", "tools\PrivateDocAI.OllamaSpike\PrivateDocAI.OllamaSpike.csproj", "{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,8 +73,23 @@ Global
 		{C05F57DC-4097-41B1-A476-D9831DF66817}.Release|x64.Build.0 = Release|Any CPU
 		{C05F57DC-4097-41B1-A476-D9831DF66817}.Release|x86.ActiveCfg = Release|Any CPU
 		{C05F57DC-4097-41B1-A476-D9831DF66817}.Release|x86.Build.0 = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|x64.Build.0 = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Debug|x86.Build.0 = Debug|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|x64.ActiveCfg = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|x64.Build.0 = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|x86.ActiveCfg = Release|Any CPU
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{338E8BBE-278A-40C7-8D3B-B8E65DB011D7} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal
