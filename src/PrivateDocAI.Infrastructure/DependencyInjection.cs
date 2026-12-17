@@ -27,7 +27,25 @@ public static class DependencyInjection
         services.AddTransient<ILlmClient>(sp => sp.GetRequiredService<OllamaClient>());
         services.AddTransient<IEmbeddingClient>(sp => sp.GetRequiredService<OllamaClient>());
 
-        services.AddSingleton<IFileStorage, LocalFileStorage>();
+        // Storage:Provider picks where uploads go: "Local" (default, Storage:RootPath) or "R2".
+        var provider = config["Storage:Provider"] ?? "Local";
+        if (provider.Equals("R2", StringComparison.OrdinalIgnoreCase))
+        {
+            // The app refuses to start if the R2 settings are missing.
+            services.AddOptions<R2Options>()
+                .Bind(config.GetSection("R2"))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+            services.AddSingleton<IFileStorage, R2FileStorage>();
+        }
+        else if (provider.Equals("Local", StringComparison.OrdinalIgnoreCase))
+        {
+            services.AddSingleton<IFileStorage, LocalFileStorage>();
+        }
+        else
+        {
+            throw new InvalidOperationException($"Unknown Storage:Provider '{provider}'. Use 'Local' or 'R2'.");
+        }
 
         return services;
     }
