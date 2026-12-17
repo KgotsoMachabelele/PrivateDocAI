@@ -40,6 +40,15 @@ Swagger opens at http://localhost:5080/swagger.
 | `GET /api/health/embed` | `"dimensions": 768` |
 | `GET /api/health/chat` | a short answer from llama3.2:3b |
 
+## Ollama spike (no API or database needed)
+
+```powershell
+dotnet run --project tools/PrivateDocAI.OllamaSpike            # or pass a base URL, e.g. http://otherhost:11434
+```
+
+It calls `/api/chat` (plain and streamed) and `/api/embed` (one input and a batch) through the real `OllamaClient`,
+prints the reply and vector size, and exits with code 1 if any check fails.
+
 ## Notes
 
 - Embeddings are stored as `varbinary(max)` so this works on any SQL Server Express.
