@@ -8,7 +8,7 @@ Private document Q&A: ASP.NET Core (.NET 9) + SQL Server + Ollama. React comes i
 src/
   PrivateDocAI.Domain/          Entities (User, Workspace, Document, DocumentChunk, ChatSession, ChatMessage, MessageSource)
   PrivateDocAI.Application/     Interfaces: ILlmClient, IEmbeddingClient, IFileStorage
-  PrivateDocAI.Infrastructure/  EF Core AppDbContext, OllamaClient, LocalFileStorage
+  PrivateDocAI.Infrastructure/  EF Core AppDbContext, OllamaClient, LocalFileStorage, R2FileStorage (optional)
   PrivateDocAI.Api/             Program.cs, HealthController, appsettings.json
 ```
 
@@ -44,4 +44,27 @@ Swagger opens at http://localhost:5080/swagger.
 
 - Embeddings are stored as `varbinary(max)` so this works on any SQL Server Express.
   Similarity search is done in C# in Phase 4 (fine for thousands of chunks).
-- Uploaded files go to `src/PrivateDocAI.Api/storage/`. Add `storage/` to `.gitignore`.
+- Uploaded files go to `src/PrivateDocAI.Api/storage/` by default (`Storage:Provider` = `Local`).
+  Set `Storage:Provider` to `R2` to use Cloudflare R2 instead (see below).
+
+## Cloudflare R2 file storage (optional)
+
+Only needed when `Storage:Provider` is `R2`.
+
+1. In the Cloudflare dashboard, open **R2** and create a bucket (default name used here: `privatedocai`).
+2. **R2 → Manage API tokens → Create API token** with *Object Read & Write*, scoped to that bucket.
+   Copy the Access Key ID and Secret Access Key (the secret is shown once).
+3. Store the credentials with user-secrets (never in `appsettings.json`):
+
+```powershell
+cd src/PrivateDocAI.Api
+dotnet user-secrets set "R2:AccountId"       "<your-account-id>"
+dotnet user-secrets set "R2:AccessKeyId"     "<access-key-id>"
+dotnet user-secrets set "R2:SecretAccessKey" "<secret-access-key>"
+```
+
+In production, use environment variables instead: `R2__AccountId`, `R2__AccessKeyId`, `R2__SecretAccessKey`.
+`R2:BucketName` and `R2:KeyPrefix` are in `appsettings.json`. For an EU-jurisdiction bucket set
+`R2:ServiceUrl` to `https://<account-id>.eu.r2.cloudflarestorage.com`.
+
+With `Storage:Provider` set to `R2`, the API will not start if any required R2 setting is missing.
